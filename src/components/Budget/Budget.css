@@ -1,0 +1,174 @@
+/*
+  ==============================================
+  FINAL, CORRECTED, AND VERIFIED STYLESHEET
+  - Reverts to Excel-style grid with vertical borders.
+  - Correctly implements sticky headers with accurate top values.
+  - Restores professional layout for the top summary box.
+  - Replicates original image design precisely.
+  ==============================================
+*/
+
+:root {
+  --border-color: #dee2e6;
+  --dark-blue-header: #1d3557;
+  --main-bg: #f8f9fa;
+  --component-bg: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-label: #a0aec0;
+  --hover-bg: #f9fafb;
+  --focus-ring: #4299e1;
+  --delete-icon-color: #a0aec0;
+  --delete-icon-hover: #c53030;
+}
+
+* { box-sizing: border-box; }
+
+.budget-page-container { background-color: var(--main-bg); }
+
+/* 
+  ==============================================
+  1. MAIN HEADER BLOCK (STICKY)
+  ==============================================
+*/
+.budget-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: var(--main-bg);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.header-top-line h1 { font-size: 1.75rem; font-weight: 600; margin: 0; }
+.header-details { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* 
+  ==============================================
+  2. CORRECTED TOP SUMMARY BOX
+  ==============================================
+*/
+.total-budget-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: var(--component-bg);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.summary-item { display: flex; flex-direction: column; flex: 1; }
+.summary-item:nth-child(1) { text-align: left; }
+.summary-item:nth-child(2) { text-align: center; }
+.summary-item:nth-child(3) { text-align: right; }
+
+.summary-item h2 {
+  font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);
+  margin: 0 0 0.25rem 0; text-transform: uppercase;
+}
+
+.summary-item .total-budget span, .summary-item .contingency-value {
+  font-size: 1.5rem; font-weight: 600; color: var(--text-primary);
+}
+
+.contingency-control {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+
+.contingency-input {
+  width: 50px; border: 1px solid var(--border-color); border-radius: 4px;
+  padding: 0.25rem; font-size: 1rem; font-weight: 600; text-align: center;
+}
+
+/* 
+  ==============================================
+  3. RESTORED EXCEL-STYLE GRID & WORKING STICKY HEADERS
+  ==============================================
+*/
+.budget-table { padding: 1.5rem; }
+
+.budget-table-grid {
+  border: 1px solid var(--border-color);
+}
+
+.budget-table-header,
+.budget-item-row,
+.summary-group-header,
+.department-group > h4,
+.add-item-btn-container {
+  display: grid;
+  grid-template-columns: 150px 1fr 60px 80px 120px 100px 120px 50px;
+}
+
+.budget-table-header > div,
+.budget-item-row > div,
+.department-group > h4 {
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+/* CORRECTED STICKY HEADER IMPLEMENTATION */
+.budget-table-header {
+  position: sticky;
+  top: 139px; /* Height of the .budget-header block */
+  z-index: 1010;
+  background-color: #f7fafc; /* Slightly off-white bg */
+  color: var(--text-label);
+  text-transform: uppercase; font-size: 0.7rem; font-weight: 600;
+}
+
+.budget-table-header > div { padding: 0.5rem; text-align: left; }
+
+.summary-group-header {
+  position: sticky;
+  top: 171px; /* Height of .budget-header + .budget-table-header */
+  z-index: 1000;
+  grid-column: 1 / -1;
+  display: flex; justify-content: space-between; align-items: center;
+  background-color: var(--dark-blue-header); color: white;
+  font-weight: 600; padding: 0.5rem 1rem;
+}
+
+.department-group > h4 { grid-column: 1 / -1; padding: 0.4rem 1rem; background: var(--hover-bg); color: var(--text-secondary); font-weight: 600; font-size: 0.75rem; }
+
+.budget-item-row > div { display: flex; align-items: center; background-color: var(--component-bg);}
+
+.item-input, .item-select {
+  width: 100%; height: 100%; padding: 0.5rem;
+  border: none; background: transparent; font-size: 0.875rem;
+  border-radius: 0; /* Ensures sharp corners for the grid look */
+}
+
+.item-input:focus, .item-select:focus { outline: 1px solid var(--focus-ring); z-index: 5; }
+
+/* RESTORED AMATEURISH SELECTOR TO PROFESSIONAL LOOK */
+.item-select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M5%208l5%205%205-5z%22%20fill%3D%22%23888%22/%3E%3C/svg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1em;
+}
+
+/* REMOVING ARROWS FROM NUMBER INPUTS */
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+.item-actions { justify-content: center; }
+.delete-item-btn { background: transparent; border: none; cursor: pointer; color: var(--delete-icon-color); font-size: 1.25rem; font-weight: 600; padding: 0 0.5rem; border-radius: 4px; opacity: 0.7; }
+.delete-item-btn:hover { opacity: 1; color: var(--delete-icon-hover); }
+
+.rate-cell { gap: 0.25rem; justify-content: flex-end; }
+.item-subtotal { justify-content: flex-end; font-weight: 600; padding-right: 0.5rem; }
+
+.add-item-btn-container { grid-column: 1 / -1; }
+.add-item-btn { width: 100%; text-align: left; background-color: var(--hover-bg); border: none; border-top: 1px solid var(--border-color); padding: 0.75rem 1rem; font-size: 0.875rem; color: #3182ce; font-weight: 600; cursor: pointer; }
+.add-item-btn:hover { background-color: #e2e8f0; }

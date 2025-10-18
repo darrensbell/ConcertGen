@@ -1,35 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import Sidebar from './components/Sidebar/Sidebar';
+import AddVenue from './pages/AddVenue';
+import ProductionList from './components/ProductionList/ProductionList';
+import ProductionForm from './components/ProductionForm';
+import BudgetPage from './pages/BudgetPage';
+import RecoupmentSidebar from './components/RecoupmentSidebar/RecoupmentSidebar';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const AppContent = () => {
+  const location = useLocation();
+  const isBudgetPage = location.pathname.includes('/budget');
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className={`app-container ${isBudgetPage ? 'three-column' : 'two-column'}`}>
+      <Sidebar />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<ProductionList />} />
+          <Route path="/add-venue" element={<AddVenue />} />
+          <Route path="/add-production" element={<ProductionForm />} />
+          <Route path="/production/edit/:id" element={<ProductionForm />} />
+          <Route path="/show/:id/budget" element={<BudgetPage />} />
+        </Routes>
+      </main>
+      {isBudgetPage && <RecoupmentSidebar />}
+    </div>
+  );
+};
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
+  );
 }
 
-export default App
+export default App;

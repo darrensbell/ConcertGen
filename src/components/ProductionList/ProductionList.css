@@ -1,0 +1,196 @@
+
+.production-list-container {
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.production-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.production-list-header h1 {
+  font-size: 2rem;
+  color: #333;
+}
+
+.add-production-link {
+  background-color: #007aff;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.add-production-link:hover {
+  background-color: #0056b3;
+}
+
+.loading, .error, .no-productions {
+  text-align: center;
+  margin-top: 4rem;
+  color: #555;
+}
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.production-card {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.production-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+.production-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.production-card-header h2 {
+  font-size: 1.4rem;
+  color: #333;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.agent-details {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.edit-btn, .delete-btn, .budget-btn {
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.edit-btn {
+  background-color: #e9e9eb;
+  color: #007aff;
+}
+
+.edit-btn:hover {
+  background-color: #dcdce1;
+}
+
+.delete-btn {
+  background-color: #ffe1e1;
+  color: #ff3b30;
+}
+
+.delete-btn:hover {
+  background-color: #ffc9c9;
+}
+
+.shows-section {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+.shows-section h4 {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 0.8rem;
+}
+
+.show-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.show-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+}
+
+.show-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.show-date {
+  font-weight: 600;
+  color: #333;
+}
+
+.show-venue {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.budget-btn {
+  background-color: #e5f4ff;
+  color: #007aff;
+  font-weight: 600;
+}
+
+.budget-btn:hover {
+  background-color: #cce9ff;
+}
+
+.no-shows-message {
+    font-size: 0.9rem;
+    color: #777;
+    text-align: center;
+    padding: 1rem;
+}
+
+.no-productions {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.no-productions h3 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.no-productions p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}

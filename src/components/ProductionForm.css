@@ -1,0 +1,115 @@
+
+.production-form-container {
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.production-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.production-form h2, .production-form h3 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.show-card {
+  position: relative;
+  padding-bottom: 4rem; 
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  transition: border-color 0.2s;
+  font-size: 1rem;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: #007aff;
+}
+
+.form-group select:hover {
+  border-color: #007aff;
+}
+
+.add-show-btn, .submit-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-show-btn {
+  background: #e9e9eb;
+  color: #007aff;
+  margin-bottom: 2rem;
+}
+
+.add-show-btn:hover {
+  background: #dcdce1;
+}
+
+.submit-btn {
+  background: #007aff;
+  color: #fff;
+  width: 100%;
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  background: #0056b3;
+}
+
+.remove-show-btn {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  color: #ff3b30;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .production-form-container {
+    padding: 1rem;
+  }
+}
